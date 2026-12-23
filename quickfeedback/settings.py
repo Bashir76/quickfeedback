@@ -130,11 +130,10 @@ USE_TZ = True
 # ---------------------------------------------------
 # STATIC FILES
 # ---------------------------------------------------
-STATIC_URL = "/static/"
-STATIC_ROOT = os.path.join(BASE_DIR, 'static')
-
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')  # <-- change 'static' to 'staticfiles'
 STATICFILES_DIRS = [
-    BASE_DIR / "static",     # for development static folder
+    BASE_DIR / "static",  # <-- keep this for development
+    BASE_DIR / "frontend" / "static", 
 ]
 
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
@@ -169,3 +168,11 @@ CSRF_TRUSTED_ORIGINS = [
 # DEFAULT AUTO FIELD
 # ---------------------------------------------------
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+# STATIC FILES
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'static'),
+]
