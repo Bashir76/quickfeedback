@@ -157,12 +157,14 @@ REST_FRAMEWORK = {
 # ---------------------------------------------------
 # CORS SETTINGS (Frontend → Backend)
 # ---------------------------------------------------
-CORS_ALLOW_ALL_ORIGINS = True      # For development
+CORS_ALLOWED_ORIGINS = [
+    "https://quickfeedback-lyart.vercel.app",
+]      # For development
 CORS_ALLOW_CREDENTIALS = True
 
 CSRF_TRUSTED_ORIGINS = [
     "https://*.vercel.app",
-    "https://*.railway.app",
+    "https://*.onrender.com",
 ]
 
 # ---------------------------------------------------
