@@ -12,34 +12,31 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     // On mount try to restore session/token
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000); // 5 sec timeout
+
     const token = localStorage.getItem("token");
     if (token) {
-      // we have token — optionally fetch user
-      api
-        .get("auth/user/")
+      api.get("auth/user/", { signal: controller.signal })
         .then((res) => {
           setUser(res.data);
-          setLoadingAuth(false);
         })
         .catch(() => {
-          // token may still be valid but backend doesn't return user; set basic username
+          // timeout or error = just set dummy user and continue
           setUser({ username: "user" });
+        })
+        .finally(() => {
+          clearTimeout(timeout);
           setLoadingAuth(false);
         });
     } else {
-      // try session-based: call user endpoint; if returns user, we are logged-in
-      api
-        .get("auth/user/")
-        .then((res) => {
-          setUser(res.data);
-          setLoadingAuth(false);
-        })
-        .catch(() => {
-          setUser(null);
-          setLoadingAuth(false);
-        });
+      // no token, just stop loading
+      setUser(null);
+      setLoadingAuth(false);
     }
-  }, []);
+
+    return () => clearTimeout(timeout);
+  }, []); // <-- DELETED THE EXTRA } HERE
 
   const register = async (username, password) => {
     const res = await api.post("auth/register/", { username, password });
@@ -81,4 +78,6 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
+} // <-- THIS ONE CLOSES AuthProvider
+
+export default AuthProvider;
