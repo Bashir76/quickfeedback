@@ -7,15 +7,12 @@ import dj_database_url
 # ---------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key-for-local')
-DEBUG = os.getenv('DEBUG', 'True') == 'True'
+SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key')
+DEBUG = os.getenv('DEBUG', 'False') == 'True'  # <-- False for Render
 
-# Allow all hosts locally, restrict using environment in production
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '*').split(',')
-ALLOWED_HOSTS = ["*"]
-DEBUG = True  # set True for testing
+ALLOWED_HOSTS = ['quickfeedback-hgyv.onrender.com', 'localhost', '127.0.0.1']
+
 PORT = os.environ.get("PORT", 8000)
-
 # ---------------------------------------------------
 # INSTALLED APPS
 # ---------------------------------------------------
