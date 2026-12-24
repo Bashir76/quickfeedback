@@ -158,7 +158,8 @@ REST_FRAMEWORK = {
 # CORS SETTINGS (Frontend → Backend)
 # ---------------------------------------------------
 CORS_ALLOWED_ORIGINS = [
-    "https://quickfeedback-lyart.vercel.app",
+    "https://quickfeedback-git-main-amirkanos-projects.vercel.app",
+    "https://quickfeedback-mjplifurni-amirkanos-projects.vercel.app",
 ]      # For development
 CORS_ALLOW_CREDENTIALS = True
 
