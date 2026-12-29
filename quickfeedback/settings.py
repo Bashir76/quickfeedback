@@ -163,8 +163,9 @@ CORS_ALLOWED_ORIGINS = [
 CORS_ALLOW_CREDENTIALS = True
 
 CSRF_TRUSTED_ORIGINS = [
-   "https://quickfeedback1.netlify.app",
-    "https://*.vercel.app",
+    "https://quickfeedback1.netlify.app",
+    "http://localhost:3000",       # <- ADD THIS
+    "http://10.100.182.33:3000",   # <- ADD THIS
     "https://*.onrender.com",
 ]
 

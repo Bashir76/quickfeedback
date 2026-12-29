@@ -38,8 +38,8 @@ export function AuthProvider({ children }) {
     return () => clearTimeout(timeout);
   }, []); // <-- DELETED THE EXTRA } HERE
 
-  const register = async (username, password) => {
-    const res = await api.post("api/auth/register/", { username, password });
+  const register = async (username, email, password) => {
+    const res = await api.post("api/auth/register/", { username, email, password });
     return res.data;
   };
 
