@@ -75,3 +75,11 @@ class FeedbackCreateView(APIView):
             return Response(serializer.data, status=201)
 
         return Response(serializer.errors, status=400)
+
+class TopRatedView(APIView):
+    def get(self, request):
+        return Response({"data": []}) # temporary
+
+class TrendingView(APIView):
+    def get(self, request):
+        return Response({"data": []}) # temporary
