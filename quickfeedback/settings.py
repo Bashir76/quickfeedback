@@ -155,12 +155,15 @@ REST_FRAMEWORK = {
 # CORS SETTINGS (Frontend → Backend)
 # ---------------------------------------------------
 CORS_ALLOWED_ORIGINS = [
-    "https://quickfeedback-git-main-amirkanos-projects.vercel.app",
+    "https://quickfeedback1.netlify.app",
+    "http://localhost:3000",        
+    "http://10.100.182.33:3000",
     "https://quickfeedback-mjplifurni-amirkanos-projects.vercel.app",
 ]      # For development
 CORS_ALLOW_CREDENTIALS = True
 
 CSRF_TRUSTED_ORIGINS = [
+   "https://quickfeedback1.netlify.app",
     "https://*.vercel.app",
     "https://*.onrender.com",
 ]
