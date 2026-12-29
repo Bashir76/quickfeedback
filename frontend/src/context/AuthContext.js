@@ -39,7 +39,7 @@ export function AuthProvider({ children }) {
   }, []); // <-- DELETED THE EXTRA } HERE
 
   const register = async (username, email, password) => {
-    const res = await api.post("api/auth/register/", { username, email, password });
+  const res = await api.post('/api/auth/register/', { username, email, password });  
     return res.data;
   };
 

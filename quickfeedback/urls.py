@@ -9,4 +9,6 @@ urlpatterns = [
 
     # Auth API
     path("api/auth/", include("core.auth_urls")),
+    path('analytics/top-rated/', TopRatedView.as_view()),
+    path('analytics/trending/', TrendingView.as_view()),
 ]

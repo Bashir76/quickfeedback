@@ -2,7 +2,7 @@ import axios from "axios";
 
 const api = axios.create({
   baseURL: process.env.REACT_APP_API_URL, // This will be Render URL
-  timeout: 10000,
+  timeout: 60000,
   headers: { "Content-Type": "application/json" },
   withCredentials: true,
 });
