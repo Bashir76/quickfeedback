@@ -39,19 +39,19 @@ export function AuthProvider({ children }) {
   }, []); // <-- DELETED THE EXTRA } HERE
 
   const register = async (username, password) => {
-    const res = await api.post("auth/register/", { username, password });
+    const res = await api.post("api/auth/register/", { username, password });
     return res.data;
   };
 
   const login = async (username, password) => {
-    const res = await api.post("auth/login/", { username, password });
+    const res = await api.post("api/auth/login/", { username, password });
     // if server returns token, save it
     if (res.data?.token) {
       localStorage.setItem("token", res.data.token);
     }
     // try to fetch user
     try {
-      const userRes = await api.get("auth/user/");
+      const userRes = await api.get("api/auth/user/");
       setUser(userRes.data);
     } catch {
       // fallback: set to username if server doesn't provide user object
@@ -62,7 +62,7 @@ export function AuthProvider({ children }) {
 
   const logout = async () => {
     try {
-      await api.post("auth/logout/");
+      await api.post("api/auth/logout/");
     } catch (err) {
       // ignore
     }
