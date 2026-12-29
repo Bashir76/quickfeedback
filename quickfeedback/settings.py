@@ -8,11 +8,16 @@ import dj_database_url
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key')
-DEBUG = os.getenv('DEBUG', 'False') == 'True'  # <-- False for Render
+DEBUG = os.getenv('DEBUG', 'False') == 'True'  # False for Render
 
-ALLOWED_HOSTS = ['quickfeedback-hgyv.onrender.com', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = [
+    'quickfeedback-hgyv.onrender.com', 
+    'localhost', 
+    '127.0.0.1'
+]
 
 PORT = os.environ.get("PORT", 8000)
+
 # ---------------------------------------------------
 # INSTALLED APPS
 # ---------------------------------------------------
@@ -37,9 +42,9 @@ INSTALLED_APPS = [
 # MIDDLEWARE
 # ---------------------------------------------------
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',     # 1. MUST BE FIRST
+    'corsheaders.middleware.CorsMiddleware',      # MUST BE FIRST
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware', # 2. Only once
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -49,6 +54,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'quickfeedback.urls'
+WSGI_APPLICATION = 'quickfeedback.wsgi.application'
 
 # ---------------------------------------------------
 # TEMPLATES
@@ -56,7 +62,7 @@ ROOT_URLCONF = 'quickfeedback.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / "templates"],   # prepared for frontend SSR (if needed)
+        'DIRS': [BASE_DIR / "templates"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -69,10 +75,8 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'quickfeedback.wsgi.application'
-
 # ---------------------------------------------------
-# DATABASE (Local SQLite → Railway PostgreSQL)
+# DATABASE
 # ---------------------------------------------------
 DATABASES = {
     'default': dj_database_url.parse(
@@ -83,7 +87,7 @@ DATABASES = {
 }
 
 # ---------------------------------------------------
-# CACHING (Redis optional)
+# CACHING
 # ---------------------------------------------------
 REDIS_URL = os.getenv("REDIS_URL", None)
 
@@ -121,19 +125,20 @@ USE_I18N = True
 USE_TZ = True
 
 # ---------------------------------------------------
-# STATIC FILES
+# STATIC + MEDIA FILES
 # ---------------------------------------------------
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')  # <-- change 'static' to 'staticfiles'
-STATICFILES_DIRS = [
-    BASE_DIR / "static",  # <-- keep this for development
-    BASE_DIR / "frontend" / "static", 
-]
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Only include folders that actually exist. Remove error-causing paths
+STATICFILES_DIRS = [] 
+if (BASE_DIR / "static").exists():
+    STATICFILES_DIRS.append(BASE_DIR / "static")
+if (BASE_DIR / "frontend" / "static").exists():
+    STATICFILES_DIRS.append(BASE_DIR / "frontend" / "static")
 
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
-# ---------------------------------------------------
-# MEDIA FILES
-# ---------------------------------------------------
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
@@ -143,24 +148,27 @@ MEDIA_ROOT = BASE_DIR / "media"
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework_simplejwt.authentication.JWTAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.AllowAny",  # For register/login. Change later
     ]
 }
 
 # ---------------------------------------------------
-# CORS SETTINGS (Frontend → Backend)
+# CORS + CSRF SETTINGS
 # ---------------------------------------------------
 CORS_ALLOWED_ORIGINS = [
     "https://quickfeedback1.netlify.app",
     "http://localhost:3000",        
     "http://10.100.182.33:3000",
     "https://quickfeedback-mjplifurni-amirkanos-projects.vercel.app",
-]      # For development
+]
 CORS_ALLOW_CREDENTIALS = True
 
 CSRF_TRUSTED_ORIGINS = [
     "https://quickfeedback1.netlify.app",
-    "http://localhost:3000",       # <- ADD THIS
-    "http://10.100.182.33:3000",   # <- ADD THIS
+    "http://localhost:3000",
+    "http://10.100.182.33:3000",
     "https://*.onrender.com",
 ]
 
@@ -168,11 +176,3 @@ CSRF_TRUSTED_ORIGINS = [
 # DEFAULT AUTO FIELD
 # ---------------------------------------------------
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
-STATIC_URL = '/static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-STATICFILES_DIRS = [
-    BASE_DIR / "static",
-    BASE_DIR / "frontend" / "static", 
-]
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
